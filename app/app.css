@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+/*
+  Design tokens — Lona Líquida
+  Signature idea: liquid becoming a solid shield. The blue/red brand pair is
+  pushed toward "safety equipment" saturation (construction-site legibility)
+  rather than corporate pastel blue/red, then balanced with a warm safety-
+  yellow accent used sparingly for calls to action.
+*/
+@theme {
+  --font-display: "Space Grotesk", "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --color-ink-950: #0a1526;
+  --color-ink-900: #0e1f3a;
+  --color-ink-800: #142a4d;
+
+  --color-brand-blue-50: #eaf1ff;
+  --color-brand-blue-100: #cfe0ff;
+  --color-brand-blue-300: #7fabff;
+  --color-brand-blue-500: #2f6bff;
+  --color-brand-blue-600: #1b52ea;
+  --color-brand-blue-700: #133fbb;
+
+  --color-brand-red-50: #fff0ee;
+  --color-brand-red-100: #ffd9d3;
+  --color-brand-red-400: #ff6a52;
+  --color-brand-red-500: #e8371b;
+  --color-brand-red-600: #c22a12;
+
+  --color-safety-yellow-400: #ffc93c;
+  --color-safety-yellow-500: #ffb800;
+
+  --color-mist-50: #f5f7fb;
+  --color-mist-100: #eaeef5;
+  --color-mist-200: #d9e0ec;
+
+  --shadow-liquid: 0 20px 60px -20px rgba(19, 63, 187, 0.45);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    color: var(--color-ink-950);
+    background: var(--color-mist-50);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: var(--color-safety-yellow-400);
+    color: var(--color-ink-950);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-safety-yellow-500);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
