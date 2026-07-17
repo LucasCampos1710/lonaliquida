@@ -1,17 +1,21 @@
 import { Link } from "react-router";
 import { Container } from "./ui/Container";
 
+const logoUrl = "https://res.cloudinary.com/lucascampos/image/upload/f_auto/q_auto/v1784248366/logo-lona-liquida_khuyw4.png"
+
+
 export function Footer() {
   return (
     <footer className="mt-24 bg-ink-950 text-white/80">
       <Container className="grid gap-10 py-16 md:grid-cols-[1.2fr_1fr_1fr]">
         <div>
-          <p className="flex items-center gap-2 font-display text-lg font-bold text-white">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-red-500 text-sm">
-              LL
-            </span>
-            Lona Líquida
-          </p>
+          <img
+              src={logoUrl}
+              alt="Logo Lona Liquida"
+              loading="lazy"
+              className="flex w-32 items-center justify-center"
+
+  />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/60">
             Impermeabilizantes base etanol para pintura residencial, predial,
             construções e baldrames. Uma camada líquida que vira barreira sólida
